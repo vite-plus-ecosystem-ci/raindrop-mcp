@@ -31,7 +31,7 @@ it("uses collection-scoped requests, server-side tag filters and move payloads",
   const search = new URL(requests.at(-1)!.url);
   expect(search.pathname).toBe("/rest/v1/raindrops/7");
   expect(search.searchParams.get("search")).toBe(
-    '#"a\\\"b" #"coffee beans" -important:true',
+    '#"a\\"b" #"coffee beans" -important:true',
   );
   expect(search.searchParams.has("tag")).toBe(false);
   await service.batchUpdateBookmarks([1], { collection: -1 }, 7);
